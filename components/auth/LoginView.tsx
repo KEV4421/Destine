@@ -9,11 +9,7 @@ interface Props {}
 const LoginView: FC<Props> = () => {
   const [email, setEmail] = useState('')
   const [pass, setPass] = useState('')
-  // const { openModal, closeModal } = useUI()
-
-  // useEffect(() => {
-  //   open ? openModal() : closeModal()
-  // }, [open])
+  const { setModalView } = useUI()
 
   const signup = useSignup()
   const login = useLogin()
@@ -78,7 +74,10 @@ const LoginView: FC<Props> = () => {
         <span className="pt-3 text-center text-sm">
           <span className="text-accents-7">Don't have an account?</span>
           {` `}
-          <a className="text-accent-9 font-bold hover:underline cursor-pointer">
+          <a
+            className="text-accent-9 font-bold hover:underline cursor-pointer"
+            onClick={() => setModalView('SIGNUP_VIEW')}
+          >
             Sign Up
           </a>
         </span>
