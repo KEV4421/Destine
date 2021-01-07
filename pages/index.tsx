@@ -1,6 +1,6 @@
 import rangeMap from '@lib/range-map'
 import { Layout } from '@components/common'
-import { ProductCard } from '@components/product'
+import ProductCard from '@components/product/ProductCard/FUTURE_ProductCard'
 import { Grid, Marquee, Hero } from '@components/ui'
 import HomeAllProductsGrid from '@components/common/HomeAllProductsGrid'
 import type { GetStaticPropsContext, InferGetStaticPropsType } from 'next'
@@ -89,10 +89,10 @@ export default function Home({
           <ProductCard
             key={node.path}
             product={node}
-            imgWidth={i === 0 ? 1080 : 540}
-            imgHeight={i === 0 ? 1080 : 540}
-            imgPriority
-            imgLoading="eager"
+            imgProps={{
+              width: i === 0 ? 1080 : 540,
+              height: i === 0 ? 1080 : 540,
+            }}
           />
         ))}
       </Grid>
@@ -102,9 +102,10 @@ export default function Home({
             key={node.path}
             product={node}
             variant="slim"
-            imgWidth={320}
-            imgHeight={320}
-            imgLayout="fixed"
+            imgProps={{
+              width: 320,
+              height: 320,
+            }}
           />
         ))}
       </Marquee>
@@ -123,8 +124,10 @@ export default function Home({
           <ProductCard
             key={node.path}
             product={node}
-            imgWidth={i === 1 ? 1080 : 540}
-            imgHeight={i === 1 ? 1080 : 540}
+            imgProps={{
+              width: i === 1 ? 1080 : 540,
+              height: i === 1 ? 1080 : 540,
+            }}
           />
         ))}
       </Grid>
@@ -134,16 +137,17 @@ export default function Home({
             key={node.path}
             product={node}
             variant="slim"
-            imgWidth={320}
-            imgHeight={320}
-            imgLayout="fixed"
+            imgProps={{
+              width: 320,
+              height: 320,
+            }}
           />
         ))}
       </Marquee>
       <HomeAllProductsGrid
+        newestProducts={newestProducts}
         categories={categories}
         brands={brands}
-        newestProducts={newestProducts}
       />
     </div>
   )
