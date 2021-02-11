@@ -22,10 +22,10 @@ export type WishlistResponse<P extends Provider> = UseHookResponse<
 >
 
 export type UseWishlist<P extends Provider> = Partial<
-  WishlistResponse<P>
-> extends WishlistResponse<P>
-  ? (input?: WishlistResponse<P>) => WishlistResponse<P>
-  : (input: WishlistResponse<P>) => WishlistResponse<P>
+  UseWishlistInput<P>
+> extends UseWishlistInput<P>
+  ? (input?: UseWishlistInput<P>) => WishlistResponse<P>
+  : (input: UseWishlistInput<P>) => WishlistResponse<P>
 
 export const fetcher: HookFetcherFn<Wishlist | null> = async ({
   options,
